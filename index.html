@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff2e88">
+<title>Влада, второе свидание</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: весело, с сарказмом, но тепло — записка от своего человека
+   IDEA: яркая открытка-стикер, которую листаешь пальцем
+   PICTURE: большое сердце на старте и стикер «слава богу»; дальше сама форма
+   COLOUR and TYPE: кислотно-розовый градиент, белый лист, ягодный акцент; Comfortaa + Manrope
+   LAYOUT: мобильный первым делом — лист на всю ширину, кнопки внизу под большим пальцем */
+:root{color-scheme:light dark;
+  --g1:light-dark(#ff2e88,#7a0a45);--g2:light-dark(#ff8ac4,#2a0718);
+  --card:light-dark(#ffffff,#2b0f1f);--ink:light-dark(#2a0a1c,#ffe6f2);--mut:light-dark(#9a4a74,#e7a6c7);
+  --pri:light-dark(#ff2e88,#ff5aa5);--soft:light-dark(#ffe1ef,#4a1733);--line:light-dark(#ffc2de,#5c2241);--deep:light-dark(#c2005e,#ff8ac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;
+  background:linear-gradient(160deg,var(--g1),var(--g2)) fixed;min-height:100dvh}
+.wrap{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 14px) 12px 0}
+.top{display:flex;justify-content:center;gap:8px;padding:6px 0 14px}
+.top span{width:34px;height:6px;border-radius:9px;background:rgba(255,255,255,.4);transition:background .3s}
+.top span.on{background:#fff}
+.sheet{flex:1;background:var(--card);border-radius:28px 28px 0 0;padding:26px 18px 0;display:flex;flex-direction:column;
+  box-shadow:0 -10px 40px rgba(120,0,60,.25)}
+.step{display:none;flex:1;flex-direction:column;animation:in .4s ease}.step.show{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step,.beat{animation:none!important}}
+h1,h2{font-family:Comfortaa,Manrope,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 8px}
+h1{font-size:clamp(34px,10vw,46px);color:var(--deep)}h2{font-size:clamp(26px,7.5vw,34px)}
+h3{font:800 18px Manrope,sans-serif;margin:18px 0 10px}
+p{margin:0 0 16px;color:var(--mut);font-weight:500}
+.lead{font-size:18px;color:var(--ink)}
+.hero{display:block;width:min(200px,52vw);margin:4px auto 10px}
+.beat{transform-origin:50% 55%;animation:beat 1.5s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.06)}}
+.sticker{background:#fff36b;color:#3a2600;border-radius:16px;padding:14px 16px;font-weight:700;transform:rotate(-2deg);
+  box-shadow:0 6px 0 rgba(0,0,0,.08);margin:4px 4px 18px;font-size:15px;line-height:1.4}
+.sticker b{font-size:13px;display:block;opacity:.6;font-weight:800;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.days{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.list{grid-template-columns:1fr}
+.opt{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border:2px solid transparent;border-radius:18px;
+  padding:14px;min-height:56px;cursor:pointer;font-weight:700;transition:border-color .15s,background .15s,transform .1s}
+.opt:active{transform:scale(.97)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){border-color:var(--pri);background:var(--card);color:var(--deep)}
+.opt:has(input:checked)::after{content:"";position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.opt:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.opt i{font-style:normal;font-size:20px;line-height:1}
+.day{flex-direction:column;gap:0;padding:8px 2px;text-align:center;min-height:68px;justify-content:center}
+.day b{font-size:21px;line-height:1.1}.day small{font-size:12px;color:var(--mut);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{min-height:44px;padding:10px 16px;border-radius:999px}
+.field{display:block;margin-top:14px}
+.field span{display:block;font-weight:800;margin-bottom:6px;font-size:14px}
+input[type=date],input[type=text],textarea{width:100%;font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--soft);
+  border:2px solid transparent;border-radius:16px;padding:13px 14px;min-height:52px;appearance:none}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--pri);background:var(--card)}
+.grow{flex:1}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 calc(env(safe-area-inset-bottom) + 14px);
+  background:linear-gradient(to top,var(--card) 70%,transparent);margin-top:16px}
+button,.btn{font:800 17px Manrope,sans-serif;border:0;border-radius:18px;padding:15px 20px;min-height:56px;cursor:pointer;
+  background:var(--pri);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex:1;
+  box-shadow:0 6px 0 var(--deep);transition:transform .1s,box-shadow .1s,opacity .2s}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+.ghost{background:var(--soft);color:var(--ink);box-shadow:0 6px 0 var(--line);flex:0 0 auto}
+.ghost:active{box-shadow:0 2px 0 var(--line)}
+button:disabled{opacity:.35;pointer-events:none}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.play{position:relative;height:150px;margin-top:6px}
+.play button{position:absolute;left:50%;top:10px;width:min(260px,80%);transform:translateX(-50%)}
+#no{top:88px;width:auto;padding:10px 18px;min-height:44px;font-size:15px;transition:left .2s,top .2s}
+.sum{background:var(--soft);border-radius:20px;padding:6px 16px;margin:0 0 4px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.sum div:last-child{border:0}.sum dt{color:var(--mut);font-weight:700;flex:none}.sum dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.send{display:grid;gap:12px;margin-top:16px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0;min-height:20px}
+.c{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="prog" aria-hidden="true"></div>
+  <main class="sheet">
+
+  <!-- 0. Старт -->
+  <section class="step show">
+    <svg class="hero" viewBox="0 0 200 170" role="img" aria-label="Сердце">
+      <ellipse cx="100" cy="160" rx="62" ry="7" fill="var(--line)"/>
+      <g class="beat">
+        <path d="M100 148C42 110 14 82 14 50a40 40 0 0 1 86-18a40 40 0 0 1 86 18c0 32-28 60-86 98z" fill="var(--pri)"/>
+        <path d="M100 148c40-26 70-52 82-80c-14 30-44 58-82 80z" fill="var(--deep)" opacity=".35"/>
+        <path d="M44 40a22 22 0 0 1 24-14" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>
+      </g>
+    </svg>
+    <h1>Ну приветик еще раз :-)</h1>
+    <p class="lead">Классно погуляли. Ты согласилась пойти на второе свидание, так что теперь не отвертишься.</p>
+    <div class="sticker"><b>P.S.</b>Слава богу что ты согласилась. Если бы нет я бы пошёл плакать в подушку :-)</div>
+    <div class="play" id="play">
+      <button id="yes">Погнали 💖</button>
+      <button id="no" class="ghost">Я передумала</button>
+    </div>
+  </section>
+
+  <!-- 1. Дата -->
+  <section class="step">
+    <h2>Когда ты свободна?</h2>
+    <div class="grid days" id="days"></div>
+    <label class="field"><span>Или другая дата</span><input type="date" id="other"></label>
+    <div class="grow"></div>
+    <div class="bar"><button class="ghost" data-back aria-label="Назад">←</button><button data-next id="n1" disabled>Дальше</button></div>
+  </section>
+
+  <!-- 2. Время -->
+  <section class="step">
+    <h2>Во сколько?</h2>
+    <div class="grid list" id="times"></div>
+    <div class="grow"></div>
+    <div class="bar"><button class="ghost" data-back aria-label="Назад">←</button><button data-next id="n2" disabled>Дальше</button></div>
+  </section>
+
+  <!-- 3. Куда + еда -->
+  <section class="step">
+    <h2>Куда пойдём?</h2>
+    <div class="grid" id="places"></div>
+    <label class="field"><span>Свой вариант</span><input type="text" id="placeOwn" placeholder="Пиши, я всё получу"></label>
+    <h3>А поесть?</h3>
+    <div class="chips" id="food"></div>
+    <div class="grow"></div>
+    <div class="bar"><button class="ghost" data-back aria-label="Назад">←</button><button data-next id="n3" disabled>Дальше</button></div>
+  </section>
+
+  <!-- 4. Пожелания -->
+  <section class="step">
+    <h2>Что-то ещё?</h2>
+    <p>Пожелания, жалобы, комплименты мне. Комплименты особенно.</p>
+    <label class="field" style="margin-top:0"><span>Необязательно</span><textarea id="wish" placeholder="Пиши сюда…"></textarea></label>
+    <div class="grow"></div>
+    <div class="bar"><button class="ghost" data-back aria-label="Назад">←</button><button data-next>Готово ✨</button></div>
+  </section>
+
+  <!-- 5. Итог -->
+  <section class="step">
+    <div class="c"><h2>Записал. Отступать некуда 🎉</h2>
+    <p>Отправь это мне, иначе я не узнаю, а гадать я не умею.</p></div>
+    <dl class="sum" id="sum"></dl>
+    <div class="send">
+      <a class="btn" id="tg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+      <button class="ghost" id="copy" style="flex:1">Скопировать текст</button>
+    </div>
+    <p class="note" id="copied"></p>
+    <div class="grow"></div>
+    <div class="bar"><button class="ghost" data-back style="flex:1">Поменять ответы</button></div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+{
+/* ======= НАСТРОЙКИ ======= */
+const CFG = {
+  telegram: "Kolyaaaaaa",   // твой ник без @, например "ivan_dev" — тогда кнопка откроет чат прямо с тобой
+  times: ["Днём", "Ближе к вечеру", "Вечером", "Без разницы"],
+  places: [["🤷","Не знаю (погуляем, там увидим)"],["🍣","Суши"],["🌳","Парк"],["🏰","Версаль"],["🎬","Кино"],["🎄","Ярмарка"],["🗼","Париж"],["🏙️","Дефанс"]],
+  food: ["Суши", "Пицца", "Бургеры", "Сладкое", "Азиатское", "Удиви меня"]
+};
+/* ========================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const steps = [...document.querySelectorAll('.step')];
+let cur = 0;
+$('#prog').innerHTML = '<span></span>'.repeat(steps.length - 1);
+
+$('#times').innerHTML = CFG.times.map((t, k) =>
+  `<label class="opt"><input type="radio" name="time" value="${esc(t)}" id="t${k}">${esc(t)}</label>`).join('');
+$('#places').innerHTML = CFG.places.map(([i, t], k) =>
+  `<label class="opt"${k === 0 ? ' style="grid-column:1/-1"' : ''}><input type="checkbox" name="place" value="${esc(t)}" id="p${k}"><i>${i}</i>${esc(t)}</label>`).join('');
+$('#food').innerHTML = CFG.food.map((t, k) =>
+  `<label class="opt"><input type="checkbox" name="food" value="${esc(t)}" id="f${k}">${esc(t)}</label>`).join('');
+
+const today = new Date(); today.setHours(0,0,0,0);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const days = [...Array(12)].map((_, i) => { const d = new Date(today); d.setDate(d.getDate() + i + 1); return d; });
+$('#days').innerHTML = days.map((d, k) =>
+  `<label class="opt day"><input type="radio" name="day" value="${iso(d)}" id="d${k}"><small>${d.toLocaleDateString('ru-RU',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('ru-RU',{month:'short'})}</small></label>`).join('');
+$('#other').min = iso(days[0]);
+
+const val = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
+function dateVal(){
+  const v = $('#other').value || val('day')[0];
+  if (!v) return '';
+  const [y, m, d] = v.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('ru-RU', {weekday:'long', day:'numeric', month:'long'});
+}
+function check(){
+  $('#n1').disabled = !dateVal();
+  $('#n2').disabled = !val('time').length;
+  $('#n3').disabled = !val('place').length && !$('#placeOwn').value.trim();
+}
+document.addEventListener('input', e => {
+  if (e.target.id === 'other' && e.target.value) document.querySelectorAll('input[name=day]').forEach(i => i.checked = false);
+  if (e.target.name === 'day') $('#other').value = '';
+  check();
+});
+
+function go(n){
+  steps[cur].classList.remove('show');
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps[cur].classList.add('show');
+  [...$('#prog').children].forEach((s, i) => s.classList.toggle('on', i < cur));
+  if (cur === steps.length - 1) summary();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(cur + 1)));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(cur - 1)));
+$('#yes').addEventListener('click', () => go(1));
+
+// «Я передумала» убегает и не даёт себя нажать
+const no = $('#no'), play = $('#play'); let tries = 0;
+const phrases = ['Поздно', 'Не-а', 'Ты уже согласилась', 'Даже не пытайся', 'Кнопка сломалась', 'Ха-ха, нет'];
+const run = e => {
+  e.preventDefault();
+  const W = play.clientWidth, H = play.clientHeight, bw = no.offsetWidth, bh = no.offsetHeight;
+  no.style.transform = 'none';
+  no.style.left = Math.random() * Math.max(0, W - bw) + 'px';
+  no.style.top = 60 + Math.random() * Math.max(0, H - bh - 60) + 'px';
+  no.textContent = phrases[tries++ % phrases.length];
+};
+no.addEventListener('mouseenter', run);
+no.addEventListener('touchstart', run, {passive:false});
+no.addEventListener('click', run);
+
+let text = '';
+function summary(){
+  const own = $('#placeOwn').value.trim();
+  const rows = [['Когда', dateVal()], ['Время', val('time').join(', ')], ['Куда', val('place').join(', ') || '—']];
+  if (own) rows.push(['Её вариант', own]);
+  rows.push(['Еда', val('food').join(', ') || 'без разницы']);
+  const wish = $('#wish').value.trim();
+  if (wish) rows.push(['Пожелание', wish]);
+  $('#sum').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  text = 'Второе свидание 💖\n' + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const t = encodeURIComponent(text);
+  $('#tg').href = CFG.telegram
+    ? `https://t.me/${CFG.telegram}?text=${t}`
+    : `https://t.me/share/url?url=${encodeURIComponent('💖')}&text=${t}`;
+}
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(text); $('#copied').textContent = 'Скопировано. Теперь вставь мне в чат 💌'; }
+  catch { $('#copied').textContent = 'Не скопировалось. Скинь скриншот, тоже сойдёт 🙂'; }
+});
+check();
+}
+</script>
+</body>
+</html>
